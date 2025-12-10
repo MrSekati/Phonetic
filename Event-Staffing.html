@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event-Staffing - Phonetic Group</title>
+    <link rel="icon" href="images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --accent: #e6b89c;
+            --accent-dark: #d4a384;
+            --text: #333333;
+            --text-muted: #888888;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .slider-page {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Custom Image Slider Styles */
+        .image-slider {
+            position: relative;
+            width: 100%;
+            max-width: 750px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .slide-caption h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .slide-caption p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 15px;
+        }
+
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .dot:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+            box-shadow: 0 0 0 2px rgba(230, 184, 156, 0.3);
+        }
+
+        .slider-arrow {
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            outline: none;
+        }
+
+        .slider-arrow:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .slider-arrow:active {
+            transform: translateY(0);
+        }
+
+        .slider-arrow svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        .back-link:hover {
+            color: var(--accent-dark);
+            background: rgba(230, 184, 156, 0.1);
+        }
+
+       
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slider-container {
+                height: 400px;
+            }
+            
+            .footer-links {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .slider-container {
+                height: 300px;
+            }
+            
+            .slider-arrow {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .slider-arrow svg {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .dot {
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .slider-container {
+                height: 250px;
+            }
+            
+            .slider-nav {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+            <div class="container nav-inner">
+                <a class="brand" href="index.html">
+                    <div class="logo">
+                        <img src="images/logo.png" alt="Phonetic Group Logo">
+                    </div>
+                    <div class="brand-text">
+                        <div class="name">Phonetic Group</div>
+                        <div class="tag">Promotions & Event Staffing</div>
+                    </div>
+                </a>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html" class="cta">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    <div class="page-content">
+        <div class="slider-page">
+            <h1 class="page-title">Event Staffing</h1>
+            <p class="page-subtitle">Professional teams for all your event needs</p>
+            
+            <!-- Custom Image Slider -->
+            <div class="image-slider">
+                <div class="slider-container">
+                    <div class="slider-track">
+                        <div class="slide">
+                            <img src="images/staff 1.jpeg" alt="Mall activation event setup">
+                            <div class="slide-caption">
+                                <h4>Event Setup</h4>
+                                <p>Strategic placement for maximum visibility</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/staff 2.jpeg" alt="Interactive brand activation">
+                            <div class="slide-caption">
+                                <h4>Interactive Experience</h4>
+                                <p>Engaging shoppers with brand interactions</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/staff 3.jpeg" alt="Crowd engagement at mall">
+                            <div class="slide-caption">
+                                <h4>Crowd Engagement</h4>
+                                <p>Capturing attention in high-traffic areas</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/staff 4.jpeg" alt="Successful mall campaign">
+                            <div class="slide-caption">
+                                <h4>Campaign Success</h4>
+                                <p>Driving brand awareness and customer interaction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <button class="slider-arrow prev-arrow" aria-label="Previous image">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                        </svg>
+                    </button>
+                    <div class="slider-dots">
+                        <button class="dot active" data-slide="0" aria-label="Show image 1"></button>
+                        <button class="dot" data-slide="1" aria-label="Show image 2"></button>
+                        <button class="dot" data-slide="2" aria-label="Show image 3"></button>
+                        <button class="dot" data-slide="3" aria-label="Show image 4"></button>
+                    </div>
+                    <button class="slider-arrow next-arrow" aria-label="Next image">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <a href="services.html" class="back-link">← Back to Services</a>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <img src="images/logo.png" alt="Phonetic Group">
+                        </div>
+                        <div class="footer-brand-text">
+                            <h3>Phonetic Group</h3>
+                            <p>Creating memorable brand experiences through professional promotions and event staffing.</p>
+                        </div>
+                    </div>
+                    <div class="footer-social">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com/PhoneticGroupSA" class="social-icon" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/phoneticgroup?igsh=eG1tZGw2am5zNnE=" class="social-icon" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Our Services</h4>
+                        <ul>
+                                <li><a href="in-store-promoters.html">In-store Promoters</a></li>
+                                <li><a href="Leaflets-Distribution.html">Leaflets Distribution</a></li>
+                                <li><a href="mall-activation.html">Mall Activation</a></li>
+                                <li><a href="Samplers.html">Alcohol Promotions</a></li>
+                                <li><a href="Trailer.html">Trailer Ads</a></li>
+                                <li><a href="Event-Staffing.html">event Staffing</a></li>
+                            </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Contact Info</h4>
+                        <ul class="contact-list">
+                            <li><i class="fas fa-map-marker-alt"></i> 110 Theron Street, Clarina</li>
+                            <li><i class="fas fa-phone-alt"></i> <a href="tel:0723913053">072 391 3053</a></li>
+                            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/27723913053" target="_blank">WhatsApp: 072 391 3053</a></li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:kefentse@phonetic.co.za">kefentse@phonetic.co.za</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Phonetic Group. All rights reserved.</p>
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Image Slider
+        document.addEventListener('DOMContentLoaded', function() {
+            const sliderTrack = document.querySelector('.slider-track');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevArrow = document.querySelector('.prev-arrow');
+            const nextArrow = document.querySelector('.next-arrow');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            // Function to update slider position
+            function updateSlider() {
+                sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update dots
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }
+
+            // Next slide function
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            }
+
+            // Previous slide function
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            }
+
+            // Event listeners for arrows
+            nextArrow.addEventListener('click', nextSlide);
+            prevArrow.addEventListener('click', prevSlide);
+
+            // Event listeners for dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentSlide = index;
+                    updateSlider();
+                });
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                } else if (e.key === 'ArrowRight') {
+                    nextSlide();
+                }
+            });
+
+            // Touch swipe support for mobile devices
+            let startX = 0;
+            let endX = 0;
+
+            sliderTrack.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            });
+
+            sliderTrack.addEventListener('touchmove', (e) => {
+                endX = e.touches[0].clientX;
+            });
+
+            sliderTrack.addEventListener('touchend', () => {
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = startX - endX;
+
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+            }
+
+            // Preload images for better performance
+            function preloadImages() {
+                const imageUrls = [
+                    'images/services/mall-1.jpg',
+                    'images/services/mall-2.jpg',
+                    'images/services/mall-3.jpg',
+                    'images/services/mall-4.jpg'
+                ];
+
+                imageUrls.forEach(url => {
+                    const img = new Image();
+                    img.src = url;
+                });
+            }
+
+            // Start preloading images
+            preloadImages();
+        });
+    </script>
+</body>
+</html>
